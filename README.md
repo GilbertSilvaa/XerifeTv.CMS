@@ -442,6 +442,7 @@ The public API is documented through OpenAPI and Scalar.
 | `GET` | `/Api/Content/v2/home` | Featured content and category groups for a home screen. |
 | `GET` | `/Api/Content/v2/movies/categories/groups` | Grouped movies for selected categories. |
 | `GET` | `/Api/Content/v2/series/categories/groups` | Grouped series for selected categories. |
+| `GET` | `/Api/Content/v2/catalog` | Unified, paginated catalog with server-side filters, sorting and facets. |
 
 ### v1 Compatibility Endpoints
 
