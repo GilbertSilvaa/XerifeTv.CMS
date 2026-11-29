@@ -94,6 +94,7 @@ public static class ConfigureServices
         services.AddScoped<ICurationContentRepository, CurationContentRepository>();
         services.AddScoped<ICurationCollectionSnapshotRepository, CurationCollectionSnapshotRepository>();
         services.AddScoped<IContentScheduleRepository, ContentScheduleRepository>();
+        services.AddScoped<ICatalogRepository, CatalogRepository>();
 
         return services;
     }
@@ -107,6 +108,7 @@ public static class ConfigureServices
         services.AddScoped<IDashboardService, DashboardService>();
         services.AddScoped<IContentV1Service, ContentV1Service>();
         services.AddScoped<IContentV2Service, ContentV2Service>();
+        services.AddScoped<ICatalogService, CatalogService>();
         services.AddSingleton<CategoryDistributionCalculator>();
         services.AddScoped<ICurationContentResolver, CurationContentResolver>();
         services.AddScoped<ICurationCollectionResolver, CurationCollectionResolver>();
