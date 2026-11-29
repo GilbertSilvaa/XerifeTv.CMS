@@ -4,7 +4,9 @@ using System.Net;
 using System.Text.Json;
 using XerifeTv.CMS.Modules.Abstractions.Interfaces;
 using XerifeTv.CMS.Modules.Content;
+using XerifeTv.CMS.Modules.Content.Dtos.Request;
 using XerifeTv.CMS.Modules.Content.Dtos.Response;
+using XerifeTv.CMS.Modules.Content.Filters;
 using XerifeTv.CMS.Modules.Content.Interfaces;
 using XerifeTv.CMS.Modules.ContentCuration.Interfaces;
 
@@ -14,6 +16,7 @@ namespace XerifeTv.CMS.Modules.Content.Controllers.ContentAPI;
 [ApiController]
 public class ContentV2Controller(
     IContentV2Service service,
+    ICatalogService catalogService,
     ICurationCompositionService curationService,
     ILogger<ContentV2Controller> logger,
     ICacheService cacheService,
@@ -323,6 +326,29 @@ public class ContentV2Controller(
         });
 
         if (data is null) return BadRequest();
+
+        return Ok(data);
+    }
+
+    [HttpGet]
+    [Route("catalog")]
+    public async Task<IActionResult> Catalog([FromQuery] CatalogQueryDto query)
+    {
+        logger.LogInformation("Request Content API v2 /catalog {query}", CatalogQueryHelper.BuildCacheKey(query));
+
+        var validationError = CatalogQueryValidator.Validate(query);
+        if (validationError is not null) return BadRequest(validationError);
+
+        var cacheKey = $"content_v2_catalog_{CatalogQueryHelper.BuildCacheKey(query)}";
+
+        var data = await cacheService.GetOrCreateAsync<CatalogResponseDto>(cacheKey, CacheTtl, async () =>
+        {
+            var response = await catalogService.GetCatalogAsync(query);
+            return response.IsSuccess ? response.Data : null;
+        });
+
+        if (data is null)
+            return StatusCode(500, new { message = "Erro interno ao consultar o catálogo.", code = "INTERNAL_ERROR" });
 
         return Ok(data);
     }
