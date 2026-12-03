@@ -1,4 +1,3 @@
-using XerifeTv.CMS.Modules.Abstractions.ValueObjects;
 using XerifeTv.CMS.Modules.Channel;
 using XerifeTv.CMS.Shared.Helpers;
 
@@ -10,9 +9,6 @@ public class GetChannelContentResponseDto
     public string Title { get; private set; } = string.Empty;
     public ICollection<string> Categories { get; private set; } = [];
     public string LogoUrl { get; private set; } = string.Empty;
-    public Video? Video { get; private set; }
-    public string? MediaDeliveryProfileId { get; private set; }
-    public string? MediaRoute { get; private set; }
     public string? UrlResolverPath { get; private set; }
 
     public static GetChannelContentResponseDto FromEntity(ChannelEntity entity, string encryptKey)
@@ -38,9 +34,6 @@ public class GetChannelContentResponseDto
             Title = entity.Title,
             Categories = entity.Categories,
             LogoUrl = entity.LogoUrl,
-            Video = entity.Video,
-            MediaRoute = entity.MediaRoute,
-            MediaDeliveryProfileId = entity.MediaDeliveryProfileId,
             UrlResolverPath = $"/MediaDeliveryProfiles{videoResolverPath}"
         };
     }

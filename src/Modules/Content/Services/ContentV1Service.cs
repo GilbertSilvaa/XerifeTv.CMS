@@ -9,7 +9,6 @@ using XerifeTv.CMS.Modules.Content.Interfaces;
 using XerifeTv.CMS.Modules.Movie.Dtos.Request;
 using XerifeTv.CMS.Modules.Movie.Enums;
 using XerifeTv.CMS.Modules.Movie.Interfaces;
-using XerifeTv.CMS.Modules.Series;
 using XerifeTv.CMS.Modules.Series.Dtos.Request;
 using XerifeTv.CMS.Modules.Series.Enums;
 using XerifeTv.CMS.Modules.Series.Interfaces;
@@ -84,19 +83,15 @@ public sealed class ContentV1Service(
           .Success(response.Items.Select(GetSeriesContentResponseDto.FromEntity));
     }
 
-    public async Task<Result<IEnumerable<Episode>>> GetEpisodesSeriesBySeasonAsync(string serieId, int season)
+    public async Task<Result<IEnumerable<GetEpisodeContentResponseDto>>> GetEpisodesSeriesBySeasonAsync(string serieId, int season)
     {
         var response = await seriesRepository.GetEpisodesBySeasonAsync(serieId, season, includeDisabled: false);
+        var encryptKey = configuration["SecuritySettings:ContentEncryptionKey"]!;
 
-        List<Episode> episodes = [];
+        var episodes = (response?.Episodes ?? [])
+          .Select(episode => GetEpisodeContentResponseDto.FromEntity(episode, encryptKey));
 
-        foreach (var episode in response?.Episodes ?? [])
-        {
-            episode.SetUrlResolverPath(configuration["SecuritySettings:ContentEncryptionKey"]!);
-            episodes.Add(episode);
-        }
-
-        return Result<IEnumerable<Episode>>.Success(episodes);
+        return Result<IEnumerable<GetEpisodeContentResponseDto>>.Success(episodes);
     }
 
     public async Task<Result<IEnumerable<ItemsByCategory<GetChannelContentResponseDto>>>> GetChannelsGroupByCategoryAsync(GetGroupByCategoryRequestDto dto)
