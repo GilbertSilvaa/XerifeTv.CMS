@@ -1,6 +1,4 @@
-﻿using System.Security.Cryptography.Xml;
-using XerifeTv.CMS.Modules.Abstractions.ValueObjects;
-using XerifeTv.CMS.Modules.Movie;
+﻿using XerifeTv.CMS.Modules.Movie;
 using XerifeTv.CMS.Shared.Helpers;
 
 namespace XerifeTv.CMS.Modules.Content.Dtos.Response;
@@ -16,10 +14,9 @@ public class GetMovieContentResponseDto
     public int ReleaseYear { get; private set; }
     public int ParentalRating { get; private set; }
     public float Review { get; private set; }
-    public Video? Video { get; private set; }
-    public string? MediaDeliveryProfileId { get; private set; }
-    public string? MediaRoute { get; private set; }
-    public string DurationHHmm => DateTimeHelper.ConvertSecondsToHHmm(Video?.Duration ?? 0);
+    public string DurationHHmm => DateTimeHelper.ConvertSecondsToHHmm(DurationSeconds);
+    public long DurationSeconds { get; private set; }
+    public string? SubtitleURL { get; private set; }
     public string? UrlResolverPath { get; private set; }
 
     public static GetMovieContentResponseDto FromEntity(MovieEntity entity, string encryptKey)
@@ -50,9 +47,8 @@ public class GetMovieContentResponseDto
             ReleaseYear = entity.ReleaseYear,
             ParentalRating = entity.ParentalRating,
             Review = entity.Review,
-            Video = entity.Video,
-            MediaDeliveryProfileId = entity.MediaDeliveryProfileId,
-            MediaRoute = entity.MediaRoute,
+            DurationSeconds = entity.Video?.Duration ?? 0,
+            SubtitleURL = entity.Video?.Subtitle,
             UrlResolverPath = $"/MediaDeliveryProfiles{videoResolverPath}"
         };
     }

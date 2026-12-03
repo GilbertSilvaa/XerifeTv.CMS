@@ -5,7 +5,6 @@ using XerifeTv.CMS.Modules.Common.Dtos;
 using XerifeTv.CMS.Modules.Content.Dtos.Request;
 using XerifeTv.CMS.Modules.Content.Dtos.Response;
 using XerifeTv.CMS.Modules.Content.Interfaces;
-using XerifeTv.CMS.Modules.Series;
 
 namespace XerifeTv.CMS.Modules.Content.Controllers.ContentAPI;
 
@@ -122,7 +121,7 @@ public class ContentV1Controller(
 
     [HttpGet]
     [Route("Series/Episodes/{serieId}/{season}")]
-    public async Task<ActionResult<IEnumerable<Episode>>> SeriesEpisodes(string serieId, int season)
+    public async Task<ActionResult<IEnumerable<GetEpisodeContentResponseDto>>> SeriesEpisodes(string serieId, int season)
     {
         logger.LogInformation("Request Content API /Series/Episodes/{serieId}/{season}", serieId, season);
 
