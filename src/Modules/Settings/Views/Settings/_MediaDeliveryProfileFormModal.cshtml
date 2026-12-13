@@ -119,12 +119,29 @@
                         </select>
                     </div>
                 </div>
-
+               
                 <div class="row mb-3">
                     <label class="form-label">Parâmetros de Query</label>
 
                     <div class="media-query-params-@Model?.Id row">
                         @await Html.PartialAsync("_KeyValueRepeater", new KeyValueRepeaterViewModel("QueryParameters", Model?.QueryParameters ?? []))
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input id="useMediaProxy-@Model?.Id"
+                                   name="useMediaProxy"
+                                   class="form-check-input"
+                                   type="checkbox"
+                                   value="@(Model?.UseMediaProxy == true ? "true" : "false")"
+                            @(Model?.UseMediaProxy == true ? "checked" : "") />
+
+                            <label class="form-check-label" for="useMediaProxy-@Model?.Id">
+                                Usar Media Proxy
+                            </label>
+                        </div>
                     </div>
                 </div>
 
@@ -170,6 +187,10 @@
 </div>
 
 <script>
+    document.getElementById('useMediaProxy-@Model?.Id')?.addEventListener('change', function() {
+        this.value = this.checked;
+    });
+
     document.getElementById('isDisabled-@Model?.Id')?.addEventListener('change', function() {
         this.value = this.checked;
     });
