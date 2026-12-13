@@ -155,14 +155,12 @@ public class MediaDeliveryProfilesController(
 
         string urlResult = data?.Url ?? "";
 
-        if (bool.TryParse(configuration["UseMediaProxy"], out var useMediaProxy) && !useMediaProxy)
+        if (data?.UseMediaProxy != true)
             return Ok(new { Url = urlResult, data?.StreamFormat });
 
         string routeMidiaProxy = normalizedPath.EndsWith(".mp4") ? "mp4" : "hls";
-        string urlEncrypted = CryptographyHelper.Encrypt(urlResult, configuration["SecuritySettings:ContentEncryptionKey"]!);
-        string urlMidiaProxy = $"/MediaProxy/{routeMidiaProxy}?url={Uri.EscapeDataString(urlEncrypted)}";
 
-        return Ok(new { Url = urlMidiaProxy, data?.StreamFormat });
+        return Ok(new { Url = BuildMediaProxyUrl(urlResult, routeMidiaProxy), data?.StreamFormat });
     }
 
     [Authorize]
@@ -181,21 +179,7 @@ public class MediaDeliveryProfilesController(
 
         string urlResult = response.Data?.Url ?? "";
 
-        if (bool.TryParse(configuration["UseMediaProxy"], out var useMediaProxy) && !useMediaProxy)
-            return Ok(new { Url = urlResult, response.Data?.StreamFormat });
-
-        string routeMidiaProxy = "hls";
-
-        if (Uri.TryCreate(urlResult, UriKind.Absolute, out var uri) &&
-            uri.AbsolutePath.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase))
-        {
-            routeMidiaProxy = "mp4";
-        }
-
-        string urlEncrypted = CryptographyHelper.Encrypt(urlResult, configuration["SecuritySettings:ContentEncryptionKey"]!);
-        string urlMidiaProxy = $"/MediaProxy/{routeMidiaProxy}?url={Uri.EscapeDataString(urlEncrypted)}";
-
-        return Ok(new { Url = urlMidiaProxy, response.Data?.StreamFormat });
+        return Ok(new { Url = urlResult, response.Data?.StreamFormat });
     }
 
     [Authorize]
@@ -237,14 +221,12 @@ public class MediaDeliveryProfilesController(
 
         string urlResult = data?.Url ?? "";
 
-        if (bool.TryParse(configuration["UseMediaProxy"], out var useMediaProxy) && !useMediaProxy)
+        if (data?.UseMediaProxy != true)
             return Ok(new { Url = urlResult, data?.StreamFormat });
 
         string routeMidiaProxy = normalizedPath.EndsWith(".mp4") ? "mp4" : "hls";
-        string urlEncrypted = CryptographyHelper.Encrypt(urlResult, configuration["SecuritySettings:ContentEncryptionKey"]!);
-        string urlMidiaProxy = $"/MediaProxy/{routeMidiaProxy}?url={Uri.EscapeDataString(urlEncrypted)}";
 
-        return Ok(new { Url = urlMidiaProxy, data?.StreamFormat });
+        return Ok(new { Url = BuildMediaProxyUrl(urlResult, routeMidiaProxy), data?.StreamFormat });
     }
 
     [Authorize]
@@ -266,21 +248,7 @@ public class MediaDeliveryProfilesController(
 
         string urlResult = response.Data?.Url ?? "";
 
-        if (bool.TryParse(configuration["UseMediaProxy"], out var useMediaProxy) && !useMediaProxy)
-            return Ok(new { Url = urlResult, response.Data?.StreamFormat });
-
-        string routeMidiaProxy = "hls";
-
-        if (Uri.TryCreate(urlResult, UriKind.Absolute, out var uri) &&
-            uri.AbsolutePath.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase))
-        {
-            routeMidiaProxy = "mp4";
-        }
-
-        string urlEncrypted = CryptographyHelper.Encrypt(urlResult, configuration["SecuritySettings:ContentEncryptionKey"]!);
-        string urlMidiaProxy = $"/MediaProxy/{routeMidiaProxy}?url={Uri.EscapeDataString(urlEncrypted)}";
-
-        return Ok(new { Url = urlMidiaProxy, response.Data?.StreamFormat });
+        return Ok(new { Url = urlResult, response.Data?.StreamFormat });
     }
 
     private async Task<IActionResult?> TryResolveDemoAsync()
@@ -303,6 +271,14 @@ public class MediaDeliveryProfilesController(
             Url = videoUrl,
             StreamFormat = InferStreamFormat(videoUrl)
         });
+    }
+
+    private string BuildMediaProxyUrl(string mediaUrl, string mediaProxyRoute)
+    {
+        string urlEncrypted = CryptographyHelper.Encrypt(
+            mediaUrl, configuration["SecuritySettings:ContentEncryptionKey"]!);
+
+        return $"/MediaProxy/{mediaProxyRoute}?url={Uri.EscapeDataString(urlEncrypted)}";
     }
 
     private static string InferStreamFormat(string url)

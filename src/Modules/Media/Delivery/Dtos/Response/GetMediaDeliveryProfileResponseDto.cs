@@ -10,6 +10,7 @@ public class GetMediaDeliveryProfileResponseDto
     public string StreamFormat { get; private set; } = string.Empty;
     public Dictionary<string, string> QueryParameters { get; private set; } = [];
     public EMediaDeliveryTokenStrategyType TokenStrategy { get; private set; }
+    public bool UseMediaProxy { get; private set; } = false;
     public bool IsDisabled { get; private set; } = false;
 
     public static GetMediaDeliveryProfileResponseDto FromEntity(MediaDeliveryProfileEntity entity)
@@ -22,6 +23,7 @@ public class GetMediaDeliveryProfileResponseDto
             StreamFormat = entity.StreamFormat,
             QueryParameters = entity.QueryParameters,
             TokenStrategy = entity.TokenStrategy,
+            UseMediaProxy = entity.UseMediaProxy,
             IsDisabled = entity.IsDisabled
         };
     }
