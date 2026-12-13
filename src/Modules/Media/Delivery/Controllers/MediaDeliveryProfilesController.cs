@@ -155,7 +155,7 @@ public class MediaDeliveryProfilesController(
 
         string urlResult = data?.Url ?? "";
 
-        if (configuration["UseMediaProxy"]?.Equals("true") == false)
+        if (bool.TryParse(configuration["UseMediaProxy"], out var useMediaProxy) && !useMediaProxy)
             return Ok(new { Url = urlResult, data?.StreamFormat });
 
         string routeMidiaProxy = normalizedPath.EndsWith(".mp4") ? "mp4" : "hls";
@@ -181,7 +181,7 @@ public class MediaDeliveryProfilesController(
 
         string urlResult = response.Data?.Url ?? "";
 
-        if (configuration["UseMediaProxy"]?.Equals("true") == false)
+        if (bool.TryParse(configuration["UseMediaProxy"], out var useMediaProxy) && !useMediaProxy)
             return Ok(new { Url = urlResult, response.Data?.StreamFormat });
 
         string routeMidiaProxy = "hls";
@@ -237,7 +237,7 @@ public class MediaDeliveryProfilesController(
 
         string urlResult = data?.Url ?? "";
 
-        if (configuration["UseMediaProxy"]?.Equals("true") == false)
+        if (bool.TryParse(configuration["UseMediaProxy"], out var useMediaProxy) && !useMediaProxy)
             return Ok(new { Url = urlResult, data?.StreamFormat });
 
         string routeMidiaProxy = normalizedPath.EndsWith(".mp4") ? "mp4" : "hls";
@@ -266,7 +266,7 @@ public class MediaDeliveryProfilesController(
 
         string urlResult = response.Data?.Url ?? "";
 
-        if (configuration["UseMediaProxy"]?.Equals("true") == false)
+        if (bool.TryParse(configuration["UseMediaProxy"], out var useMediaProxy) && !useMediaProxy)
             return Ok(new { Url = urlResult, response.Data?.StreamFormat });
 
         string routeMidiaProxy = "hls";
