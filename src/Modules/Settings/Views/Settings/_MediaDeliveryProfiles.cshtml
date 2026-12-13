@@ -25,8 +25,8 @@
         <tr>
             <th>Nome</th>
             <th>Base URL</th>
-            <th>Stream Format</th>
             <th>Estratégia de Token</th>
+            <th>Media Proxy</th>
             <th class="text-end">...</th>
         </tr>
     </thead>
@@ -34,7 +34,7 @@
         @if (!Model.Any())
         {
             <tr>
-                <td colspan="5" class="text-center text-muted py-4">
+                <td colspan="6" class="text-center text-muted py-4">
                     Nenhum registro encontrado.
                 </td>
             </tr>
@@ -48,11 +48,20 @@
                     <td class="text-truncate" style="max-width: 300px;">
                         @item.BaseUrl
                     </td>
-                    <td>@item.StreamFormat</td>
                     <td>
                         <span class="badge bg-secondary">
                             @item.TokenStrategy.ToDescriptionString()
                         </span>
+                    </td>
+                    <td>
+                        @if (item.UseMediaProxy)
+                        {
+                            <span class="badge bg-success">Ativo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Inativo</span>
+                        }
                     </td>
                     <td class="text-end">
                         <button class="btn btn-sm btn-outline-primary shadow-sm"

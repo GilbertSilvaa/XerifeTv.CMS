@@ -38,7 +38,8 @@ public class MediaDeliveryUrlResolver(
                 Query = tokenResult.Data
             };
 
-            return Result<GetResolveUrlResponseDto>.Success(new(urlBuilder.ToString(), mediaProfile.StreamFormat));
+            return Result<GetResolveUrlResponseDto>.Success(
+                new(urlBuilder.ToString(), mediaProfile.StreamFormat, mediaProfile.UseMediaProxy));
         }
         catch (Exception ex)
         {

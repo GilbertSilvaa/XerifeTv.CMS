@@ -10,6 +10,7 @@ public class CreateMediaDeliveryProfileRequestDto
     public string StreamFormat { get; init; } = string.Empty;
     public List<KeyValueInput> QueryParameters { get; init; } = [];
     public EMediaDeliveryTokenStrategyType TokenStrategy { get; init; } = EMediaDeliveryTokenStrategyType.NONE;
+    public bool UseMediaProxy { get; init; } = false;
 
     public MediaDeliveryProfileEntity ToEntity()
     {
@@ -19,7 +20,8 @@ public class CreateMediaDeliveryProfileRequestDto
             BaseUrl = BaseUrl,
             StreamFormat = StreamFormat,
             QueryParameters = QueryParameters.Where(x => !string.IsNullOrWhiteSpace(x.Key)).ToDictionary(x => x.Key!, x => x.Value ?? ""),
-            TokenStrategy = TokenStrategy
+            TokenStrategy = TokenStrategy,
+            UseMediaProxy = UseMediaProxy
         };
     }
 }

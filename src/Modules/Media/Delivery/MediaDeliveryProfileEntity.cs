@@ -10,5 +10,6 @@ public class MediaDeliveryProfileEntity : BaseEntity
     public string StreamFormat { get; set; } = string.Empty;
     public Dictionary<string, string> QueryParameters { get; set; } = [];
     public EMediaDeliveryTokenStrategyType TokenStrategy { get; set; } = EMediaDeliveryTokenStrategyType.NONE;
+    public bool UseMediaProxy { get; set; } = false;
     public bool IsDisabled { get; set; } = false;
 }
