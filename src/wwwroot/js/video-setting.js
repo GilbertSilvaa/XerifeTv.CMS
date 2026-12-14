@@ -28,6 +28,75 @@
             });
     }
 
+    function isVideoDeliverySectionVisible(prefix) {
+        const $deliverySection = $(`#${prefix}_video-delivery-section`);
+        return $deliverySection.length > 0 && !$deliverySection.hasClass('d-none');
+    }
+
+    function updateVideoTestButtonState(prefix) {
+        const $btn = $(`#${prefix}_btn_test_video`);
+        if ($btn.length === 0) return;
+
+        let isValid = false;
+        if (isVideoDeliverySectionVisible(prefix)) {
+            isValid = $(`#${prefix}_mediaDeliveryProfileId`).val() && $(`#${prefix}_mediaRoute`).val();
+        } else {
+            isValid = $(`#${prefix}_videoUrl`).val() && $(`#${prefix}_videoStreamFormat`).val();
+        }
+
+        $btn.prop('disabled', !isValid);
+    }
+
+    function setupVideoTestButton(prefix) {
+        const btn = document.getElementById(`${prefix}_btn_test_video`);
+        if (!btn) return;
+
+        if (btn._vsTestClickHandler) {
+            btn.removeEventListener('click', btn._vsTestClickHandler, true);
+        }
+
+        btn._vsTestClickHandler = function () {
+            let resolverUrl = null;
+
+            if (isVideoDeliverySectionVisible(prefix)) {
+                const mediaDeliveryProfileId = $(`#${prefix}_mediaDeliveryProfileId`).val();
+                const mediaRoute = $(`#${prefix}_mediaRoute`).val();
+
+                if (mediaDeliveryProfileId && mediaRoute) {
+                    resolverUrl = `/MediaDeliveryProfiles/ResolveUrl?mediaDeliveryProfileId=${encodeURIComponent(mediaDeliveryProfileId)}&mediaPath=${encodeURIComponent(mediaRoute)}`;
+                }
+            } else {
+                const videoUrl = $(`#${prefix}_videoUrl`).val();
+                const videoStreamFormat = $(`#${prefix}_videoStreamFormat`).val();
+
+                if (videoUrl && videoStreamFormat) {
+                    resolverUrl = `/MediaDeliveryProfiles/ResolveUrlFixed?urlFixed=${encodeURIComponent(videoUrl)}&streamFormat=${encodeURIComponent(videoStreamFormat)}`;
+                }
+            }
+
+            if (!resolverUrl) return;
+
+            btn.setAttribute('data-bs-video-resolver', resolverUrl);
+
+            const $subtitleInput = $(`#${prefix}_videoSubtitle`);
+            if ($subtitleInput.length > 0) {
+                const subtitle = $subtitleInput.val();
+                if (subtitle) {
+                    btn.setAttribute('data-bs-video-subtitle', subtitle);
+                } else {
+                    btn.removeAttribute('data-bs-video-subtitle');
+                }
+            }
+
+            const modalEl = document.getElementById('videoModal');
+            if (modalEl && typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                bootstrap.Modal.getOrCreateInstance(modalEl).show(btn);
+            }
+        };
+
+        btn.addEventListener('click', btn._vsTestClickHandler, true);
+    }
+
     function initVideoSetting(prefix) {
         if (!window.jQuery) {
             setTimeout(() => initVideoSetting(prefix), 50);
@@ -76,6 +145,20 @@
                 $(`#${prefix}_videoStreamFormat`).prop('required', true);
                 $(`#${prefix}_mediaDeliveryProfileId`).prop('required', false);
                 $(`#${prefix}_mediaRoute`).prop('required', false);
+            }
+
+            updateVideoTestButtonState(prefix);
+        });
+
+        setupVideoTestButton(prefix);
+        updateVideoTestButtonState(prefix);
+
+        [`#${prefix}_videoUrl`, `#${prefix}_videoStreamFormat`, `#${prefix}_mediaDeliveryProfileId`, `#${prefix}_mediaRoute`].forEach(function (selector) {
+            const $input = $(selector);
+            if ($input.length > 0) {
+                $input.on('input.vs change.vs', function () {
+                    updateVideoTestButtonState(prefix);
+                });
             }
         });
     }

@@ -37,7 +37,6 @@
 </style>
 
 <div class="container">
-    @await Html.PartialAsync("_VideoModal")
     @await Html.PartialAsync("_EpisodeFormModal", new EpisodeFormModelView(episodeEmpty, Model?.MediaDeliveryProfiles ?? []))
 
     <header>
@@ -248,6 +247,8 @@
     }
 
     @await Html.PartialAsync("_ImportEpisodesProgressModal")
+
+    @await Html.PartialAsync("_VideoModal")
 </div>
 
 <script>

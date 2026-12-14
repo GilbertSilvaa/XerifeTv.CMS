@@ -116,6 +116,7 @@
             @await Html.PartialAsync("_VideoSetting", new VideoSettingViewModel
             {
                 IdPrefix = "channel",
+                Title = Model?.ChannelDto?.Title,
                 VideoUrl = Model?.ChannelDto?.Video?.Url,
                 VideoStreamFormat = Model?.ChannelDto?.Video?.StreamFormat,
                 MediaDeliveryProfileId = Model?.ChannelDto?.MediaDeliveryProfileId,
@@ -124,6 +125,8 @@
                 StreamFormats = StreamFormatsHelper.Streaming,
                 IsShowVideoSubtitleInput = false
             })
+
+            @await Html.PartialAsync("_VideoModal")
 
             @if (Model?.ChannelDto is GetChannelResponseDto channel)
             {
