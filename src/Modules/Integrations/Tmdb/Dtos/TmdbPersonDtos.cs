@@ -67,8 +67,7 @@ public sealed class TmdbPersonDetailsDto
 
 public static class TmdbImageUrl
 {
-    private const string TmdbBaseUrl = "https://image.tmdb.org/t/p/original";
-    private const string ProxyPrefix = "https://images.plex.tv/photo?size=medium-360&scale=1&url=";
+    private const string TmdbBaseUrl = "https://image.tmdb.org/t/p/w400";
 
     public static string? Build(string? path)
     {
@@ -76,7 +75,7 @@ public static class TmdbImageUrl
 
         var normalizedPath = path.StartsWith('/') ? path : $"/{path}";
 
-        return $"{ProxyPrefix}{TmdbBaseUrl}{normalizedPath}";
+        return $"{TmdbBaseUrl}{normalizedPath}";
     }
 
     public static string? NormalizeStoredUrl(string? url)
@@ -85,9 +84,7 @@ public static class TmdbImageUrl
 
         const string tmdbPrefix = "https://image.tmdb.org/t/p/";
 
-        var tmdbUrl = url.StartsWith(ProxyPrefix, StringComparison.OrdinalIgnoreCase)
-            ? url[ProxyPrefix.Length..]
-            : url;
+        var tmdbUrl = url;
 
         if (!tmdbUrl.StartsWith(tmdbPrefix, StringComparison.OrdinalIgnoreCase))
             return url;
@@ -97,6 +94,6 @@ public static class TmdbImageUrl
 
         if (separator < 0) return url;
 
-        return $"{ProxyPrefix}{TmdbBaseUrl}/{remainder[(separator + 1)..]}";
+        return $"{TmdbBaseUrl}/{remainder[(separator + 1)..]}";
     }
 }

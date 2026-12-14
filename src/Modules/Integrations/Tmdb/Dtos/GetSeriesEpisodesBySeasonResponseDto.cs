@@ -36,7 +36,7 @@ public class EpisodeDto
     {
         get => _bannerUrl;
         set => _bannerUrl = !string.IsNullOrEmpty(value)
-            ? $"https://images.plex.tv/photo?size=medium-360&scale=1&url=https://image.tmdb.org/t/p/original{value}"
+            ? $"https://image.tmdb.org/t/p/w500{value}"
             : $"https://images.plex.tv/photo?size=medium-360&scale=1&url={BannerUrlDefault}";
 	}
 
