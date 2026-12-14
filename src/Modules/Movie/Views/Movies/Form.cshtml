@@ -263,6 +263,7 @@
             @await Html.PartialAsync("_VideoSetting", new VideoSettingViewModel
             {
                 IdPrefix = "movie",
+                Title = Model?.MovieDto?.Title,
                 VideoUrl = Model?.MovieDto?.Video?.Url,
                 VideoStreamFormat = Model?.MovieDto?.Video?.StreamFormat,
                 VideoSubtitle = Model?.MovieDto?.Video?.Subtitle,
@@ -271,6 +272,8 @@
                 MediaDeliveryProfiles = Model?.MediaDeliveryProfiles ?? [],
                 StreamFormats = StreamFormatsHelper.Vod
             })
+
+            @await Html.PartialAsync("_VideoModal")
 
             <div class="row mb-4">
                 <div class="col-12">

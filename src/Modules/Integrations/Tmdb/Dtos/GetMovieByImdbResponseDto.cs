@@ -17,7 +17,7 @@ public class GetMovieByImdbResponseDto
     {
         get => _posterUrl;
         set => _posterUrl =
-            $"https://images.plex.tv/photo?size=medium-360&scale=1&url=https://image.tmdb.org/t/p/original{value}";
+            $"https://image.tmdb.org/t/p/w400{value}";
     }
 
     private string _bannerUrl = string.Empty;

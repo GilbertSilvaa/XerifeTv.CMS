@@ -128,6 +128,7 @@
                 @await Html.PartialAsync("_VideoSetting", new VideoSettingViewModel
                 {
                     IdPrefix = $"episode_{Model?.Episode?.Id}",
+                    Title = Model?.Episode?.Title,
                     VideoUrl = Model?.Episode?.Video?.Url,
                     VideoStreamFormat = Model?.Episode?.Video?.StreamFormat,
                     VideoSubtitle = Model?.Episode?.Video?.Subtitle,
