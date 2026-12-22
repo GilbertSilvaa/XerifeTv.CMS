@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@200..800&display=swap');
 
 :root,
 [data-bs-theme="light"] {
@@ -19,7 +19,7 @@
 }
 
 * {
-  font-family: 'Source Sans 3', sans-serif;
+  font-family: 'Sora', sans-serif;
 }
 
 html {
