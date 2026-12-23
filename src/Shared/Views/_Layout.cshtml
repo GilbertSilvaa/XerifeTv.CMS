@@ -50,21 +50,21 @@
 
     @if (Configuration["Theme"] == "spacelab")
     {
-        <link href="https://bootswatch.com/5/spacelab/bootstrap.min.css" rel="stylesheet" />
+        <link href="~/lib/bootswatch/spacelab/bootstrap.min.css" rel="stylesheet" />
     }
     else
     {
-        <link href="https://bootswatch.com/5/cosmo/bootstrap.min.css" rel="stylesheet" />
+        <link href="~/lib/bootswatch/cosmo/bootstrap.min.css" rel="stylesheet" />
     }
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
-    <link href="https://vjs.zencdn.net/8.16.1/video-js.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/font-awesome/css/all.min.css" />
+    <link rel="stylesheet" href="~/lib/video.js/video-js.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/XerifeTv.CMS.styles.css" asp-append-version="true" />
-    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
-    <script src="https://vjs.zencdn.net/8.20.0/video.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/videojs-hls-quality-selector/dist/videojs-hls-quality-selector.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/lib/axios/axios.min.js"></script>
+    <script src="~/lib/video.js/video.min.js"></script>
+    <script src="~/lib/videojs-hls-quality-selector/videojs-hls-quality-selector.min.js"></script>
+    <script src="~/lib/chart.js/chart.umd.min.js"></script>
     <script src="https://accounts.google.com/gsi/client"></script>
     <style>
             .side-menu .nav-link:not(.active):hover {
