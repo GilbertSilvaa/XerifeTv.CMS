@@ -195,12 +195,12 @@
                 datasets: [{
                     label: 'Conteúdos adicionados (acumulado)',
                     data: [ @Html.Raw(string.Join(',', Model.MonthlyContentCounts.Select(c => c.Count))) ],
-                    borderColor: '#1D9E75',
-                    backgroundColor: 'rgba(29,158,117,0.15)',
+                    borderColor: '#00A8E1',
+                    backgroundColor: 'rgba(0, 168, 225, 0.18)',
                     fill: true,
                     tension: 0.35,
                     pointRadius: 3,
-                    pointBackgroundColor: '#1D9E75'
+                    pointBackgroundColor: '#00C2FF'
                 }]
             },
             options: {
