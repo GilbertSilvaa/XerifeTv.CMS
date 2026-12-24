@@ -6,139 +6,114 @@
 
 @if (Model?.Jobs.Count() > 0)
 {
-    <div class="col-12 d-none d-lg-flex justify-content-between mb-2">
-        <div class="col-1" style="max-width: 40px;"></div>
-        <div class="col-4"></div>
-        <div class="col-2 text-center"></div>
-        <div class="col-1 text-center fw-semibold" style="font-size: 17px;">registros</div>
-        <div class="col-1 text-center fw-semibold" style="font-size: 17px;">duração</div>
-        <div class="col-2 text-center fw-semibold" style="font-size: 17px;">cadastro</div>
-        <div class="col-1"></div>
-    </div>
-}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col" class="ps-3">Processo</th>
+                    <th scope="col" class="text-center">Status</th>
+                    <th scope="col" class="text-center">Registros</th>
+                    <th scope="col" class="text-center">Duração</th>
+                    <th scope="col" class="text-center">Cadastro</th>
+                    <th scope="col" class="text-end"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var job in Model?.Jobs ?? [])
+                {
+                    if (job == null) continue;
 
-@foreach (var job in Model?.Jobs ?? [])
-{
-    if (job == null) continue;
+                    <tr id="job-card-@job.Id">
+                        <td class="text-truncate ps-3 py-3" style="max-width: 320px;" title="@job.JobName">
+                            @job.JobName
+                        </td>
 
-    <div class="col-12" id="job-card-@job.Id">
-        <div class="card mb-3">
-            <div class="row d-flex justify-content-between">
-                <div class="col-1 d-flex justify-content-start align-items-center" style="max-width: 40px;">
-                    @switch (job.Status)
-                    {
-                        case EBackgroundJobStatus.PENDING:
-                            <i class="fa-solid fa-hourglass-half fa-lg p-3 text-secondary opacity-75"></i>
-                            break;
-                        case EBackgroundJobStatus.COMPLETED:
-                            <i class="fa-solid fa-circle-check fa-lg p-3 text-success opacity-75"></i>
-                            break;
-                        case EBackgroundJobStatus.FAILED:
-                        case EBackgroundJobStatus.CANCELED:
-                            <i class="fa-solid fa-circle-xmark fa-lg p-3 text-danger opacity-75"></i>
-                            break;
-                        case EBackgroundJobStatus.PROCESSING:
-                            <i class="fa-solid fa-rotate fa-spin fa-lg p-3 text-primary opacity-75"></i>
-                            break;
-                    }
-                </div>
-                <div class="col-11 col-md-4">
-                    <div class="card-body w-100 h-100 d-flex justify-content-start align-items-center">
-                        <p class="card-text text-truncate" title="@job.JobName">@job.JobName</p>
-                    </div>
-                </div>
-                <div class="col-6 col-md-2">
-                    <div class="card-body h-100 d-flex justify-content-center align-items-center">
-                        @switch (job.Status)
-                        {
-                            case EBackgroundJobStatus.PENDING:
-                                <h5 class="m-0"><span class="badge text-bg-secondary">pendente</span></h5>
-                                break;
-                            case EBackgroundJobStatus.COMPLETED:
-                                <h5 class="m-0"><span class="badge text-bg-success">concluido</span></h5>
-                                break;
-                            case EBackgroundJobStatus.FAILED:
-                                <h5 class="m-0"><span class="badge text-bg-danger">falhou</span></h5>
-                                break;
-                            case EBackgroundJobStatus.PROCESSING:
-                                <h5 class="m-0"><span class="badge text-bg-primary">processando</span></h5>
-                                break;
-                            case EBackgroundJobStatus.CANCELED:
-                                <h5 class="m-0"><span class="badge text-bg-danger">cancelado</span></h5>
-                                break;
-                        }
-                    </div>
-                </div>
+                        <td class="text-center job-status-badge">
+                            @switch (job.Status)
+                            {
+                                case EBackgroundJobStatus.PENDING:
+                                    <span class="badge text-bg-secondary">pendente</span>
+                                    break;
+                                case EBackgroundJobStatus.COMPLETED:
+                                    <span class="badge text-bg-success">concluido</span>
+                                    break;
+                                case EBackgroundJobStatus.FAILED:
+                                    <span class="badge text-bg-danger">falhou</span>
+                                    break;
+                                case EBackgroundJobStatus.PROCESSING:
+                                    <span class="badge text-bg-primary">processando</span>
+                                    break;
+                                case EBackgroundJobStatus.CANCELED:
+                                    <span class="badge text-bg-danger">cancelado</span>
+                                    break;
+                            }
+                        </td>
 
-                <div class="col-6 col-md-1">
-                    <div class="card-body h-100 d-flex justify-content-center align-items-center">
-                        <p class="card-text">@job.TotalProcessedRecords/@job.TotalRecordsToProcess</p>
-                    </div>
-                </div>
+                        <td class="text-center">
+                            @job.TotalProcessedRecords/@job.TotalRecordsToProcess
+                        </td>
 
-                <div class="col-6 col-md-1">
-                    <div class="card-body h-100 d-flex justify-content-center align-items-center">
                         @{
                             string statusValue = ((int)job.Status).ToString();
-                        }
-                        @if (job.Status == EBackgroundJobStatus.PROCESSING)
-                        {
-                            var startTime = job.ProcessedAt ?? job.CreateAt;
-                            TimeSpan duration = (DateTime.UtcNow - startTime).Duration();
-                            string formattedDuration = $"{(int)duration.TotalHours:00}:{duration.Minutes:00}:{duration.Seconds:00}";
-                            <p class="card-text job-duration"
-                               data-status="@statusValue"
-                               data-processed-at="@(startTime.ToString("o"))">@formattedDuration</p>
-                        }
-                        else if (job.Status != EBackgroundJobStatus.PROCESSING && job.ProcessedAt is DateTime && job.LastUpdatDate is DateTime)
-                        {
-                            TimeSpan duration = (job.ProcessedAt.Value - job.LastUpdatDate.Value).Duration();
-                            string formattedDuration = $"{(int)duration.TotalHours:00}:{duration.Minutes:00}:{duration.Seconds:00}";
-                            <p class="card-text job-duration"
-                               data-status="@statusValue">@formattedDuration</p>
-                        }
-                        else
-                        {
-                            <p class="card-text job-duration"
-                               data-status="@statusValue">-</p>
-                        }
-                    </div>
-                </div>
+                            string? processedAt = null;
+                            string durationText = "-";
 
-                <div class="col-6 col-md-2">
-                    <div class="card-body h-100 d-flex justify-content-center align-items-center">
-                        <p class="card-text">@TimeZoneInfo.ConvertTime(job.CreateAt, TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo")).ToString("dd/MM/yyyy HH:mm")</p>
-                    </div>
-                </div>
+                            if (job.Status == EBackgroundJobStatus.PROCESSING)
+                            {
+                                var startTime = job.ProcessedAt ?? job.CreateAt;
+                                TimeSpan duration = (DateTime.UtcNow - startTime).Duration();
+                                durationText = $"{(int)duration.TotalHours:00}:{duration.Minutes:00}:{duration.Seconds:00}";
+                                processedAt = startTime.ToString("o");
+                            }
+                            else if (job.Status != EBackgroundJobStatus.PROCESSING && job.ProcessedAt is DateTime && job.LastUpdatDate is DateTime)
+                            {
+                                TimeSpan duration = (job.ProcessedAt.Value - job.LastUpdatDate.Value).Duration();
+                                durationText = $"{(int)duration.TotalHours:00}:{duration.Minutes:00}:{duration.Seconds:00}";
+                            }
+                        }
 
-                <div class="col-12 col-md-1 d-flex justify-content-end align-items-center">
-                    @if (job.Status != EBackgroundJobStatus.PROCESSING && job.ErrorList.Count > 0)
-                    {
-                        <button type="button"
-                                class="btn px-4 border-0 bg-transparent text-danger shadow-none opacity-75"
-                                title="visualizar lista de erros"
-                                data-bs-toggle="modal"
-                                data-bs-target="#errorListModal_@job.Id">
-                            <i class="fa-solid fa-circle-exclamation fa-lg"></i>
-                        </button>
-                    }
-                    else if (job.Status is EBackgroundJobStatus.PROCESSING or EBackgroundJobStatus.PENDING)
-                    {
-                        <button type="button"
-                                class="btn px-4 border-0 bg-transparent text-danger shadow-none btn-cancel-job"
-                                title="cancelar processo"
-                                data-job-id="@job.Id"
-                                data-job-name="@job.JobName">
-                            <i class="fa-solid fa-square-xmark fa-lg"></i>
-                        </button>
-                    }
-                </div>
-            </div>
-        </div>
+                        <td class="text-center job-duration"
+                            data-status="@statusValue"
+                            data-processed-at="@processedAt">
+                            @durationText
+                        </td>
+
+                        <td class="text-center">
+                            @TimeZoneInfo.ConvertTime(job.CreateAt, TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo")).ToString("dd/MM/yyyy HH:mm")
+                        </td>
+
+                        <td class="text-end job-actions">
+                            @if (job.Status != EBackgroundJobStatus.PROCESSING && job.ErrorList.Count > 0)
+                            {
+                                <button type="button"
+                                        class="btn px-4 border-0 bg-transparent text-danger shadow-none opacity-75"
+                                        title="visualizar lista de erros"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#errorListModal_@job.Id">
+                                    <i class="fa-solid fa-circle-exclamation fa-lg"></i>
+                                </button>
+                            }
+                            else if (job.Status is EBackgroundJobStatus.PROCESSING or EBackgroundJobStatus.PENDING)
+                            {
+                                <button type="button"
+                                        class="btn px-4 border-0 bg-transparent text-danger shadow-none btn-cancel-job"
+                                        title="cancelar processo"
+                                        data-job-id="@job.Id"
+                                        data-job-name="@job.JobName">
+                                    <i class="fa-solid fa-square-xmark fa-lg"></i>
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
 
-    @if (job.Status != EBackgroundJobStatus.PROCESSING && job.ErrorList.Count > 0)
+    @foreach (var job in Model?.Jobs ?? [])
     {
+        if (job == null || job.Status == EBackgroundJobStatus.PROCESSING || job.ErrorList.Count == 0) continue;
+
         <div class="modal fade" id="errorListModal_@job.Id" tabindex="-1" aria-labelledby="errorListModalLabel_@job.Id" aria-hidden="true">
             <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                 <div class="modal-content">
@@ -159,8 +134,7 @@
         </div>
     }
 }
-
-@if (Model?.Jobs.Count() <= 0)
+else
 {
     <p>Nenhum registro encontrado nos últimos 30 dias.</p>
 }
