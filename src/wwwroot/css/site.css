@@ -19,7 +19,6 @@
     --bs-tertiary-bg-rgb: 243, 247, 251;
     --bs-border-color: #d8e2ec;
     --bs-border-color-translucent: rgba(15, 23, 30, 0.12);
-
     /* Paleta base */
     --bs-blue: #00a8e1;
     --bs-cyan: #00c2ff;
@@ -27,56 +26,47 @@
     --bs-yellow: #ffd54a;
     --bs-green: #0c7d56;
     --bs-red: #d9384c;
-
     /* Cores semânticas */
     --bs-primary: #00a8e1;
     --bs-primary-rgb: 0, 168, 225;
     --bs-primary-text-emphasis: #045a7a;
     --bs-primary-bg-subtle: #ddf5fd;
     --bs-primary-border-subtle: #a3e1f5;
-
     --bs-secondary: #22313f;
     --bs-secondary-rgb: 34, 49, 63;
     --bs-secondary-text-emphasis: #16212b;
     --bs-secondary-bg-subtle: #e4eaf0;
     --bs-secondary-border-subtle: #b5c2cd;
-
     --bs-success: #0c7d56;
     --bs-success-rgb: 12, 125, 86;
     --bs-success-text-emphasis: #0a5e40;
     --bs-success-bg-subtle: #ddf3e9;
     --bs-success-border-subtle: #a6dcc5;
-
     --bs-info: #0a78a6;
     --bs-info-rgb: 10, 120, 166;
     --bs-info-text-emphasis: #075d80;
     --bs-info-bg-subtle: #ddf4fc;
     --bs-info-border-subtle: #9ad9ee;
-
     --bs-warning: #f5a524;
     --bs-warning-rgb: 245, 165, 36;
     --bs-warning-text-emphasis: #8a5a12;
     --bs-warning-bg-subtle: #fff3dc;
     --bs-warning-border-subtle: #f2d39b;
-
     --bs-danger: #d9384c;
     --bs-danger-rgb: 217, 56, 76;
     --bs-danger-text-emphasis: #9b1c2c;
     --bs-danger-bg-subtle: #fce1e5;
     --bs-danger-border-subtle: #f2a8b2;
-
     --bs-light: #f3f7fb;
     --bs-light-rgb: 243, 247, 251;
     --bs-light-text-emphasis: #465868;
     --bs-light-bg-subtle: #f8fafd;
     --bs-light-border-subtle: #e3eaf1;
-
     --bs-dark: #0f171e;
     --bs-dark-rgb: 15, 23, 30;
     --bs-dark-text-emphasis: #0f171e;
     --bs-dark-bg-subtle: #dde4eb;
     --bs-dark-border-subtle: #b8c3cd;
-
     /* Links, foco e validação */
     --bs-link-color: #0077a8;
     --bs-link-color-rgb: 0, 119, 168;
@@ -90,10 +80,9 @@
     --bs-form-valid-border-color: #0c7d56;
     --bs-form-invalid-color: #d9384c;
     --bs-form-invalid-border-color: #d9384c;
-
     /* Tokens Xerife.TV (superfícies e contraste) */
     --xerife-bg-app: #f3f7fb;
-    --xerife-sidebar-bg: #1a242f;
+    --xerife-sidebar-bg: #253649;
     --xerife-sidebar-hover: #22313f;
     --xerife-sidebar-surface: #22313f;
     --xerife-accent-text: #0077a8;
@@ -103,7 +92,6 @@
     --xerife-on-info: #ffffff;
     --xerife-on-warning: #062232;
     --xerife-on-danger: #ffffff;
-
     --dashboard-card-bg: var(--bs-body-bg);
     --dashboard-card-border: 1px solid var(--bs-border-color);
 }
