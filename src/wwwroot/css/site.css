@@ -245,7 +245,7 @@ html > body.bg-dark {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem var(--bs-body-bg), 0 0 0 0.25rem var(--bs-focus-ring-color);
+    box-shadow: var(--bs-box-shadow-sm);
 }
 
 /* Componentes do Bootstrap com cores compiladas pelo Bootswatch:
@@ -490,7 +490,7 @@ html > body.bg-dark {
 .form-select:focus,
 .form-check-input:focus {
   border-color: var(--bs-primary);
-  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+  box-shadow: var(--bs-box-shadow-sm);
 }
 
 .form-check-input:checked,
