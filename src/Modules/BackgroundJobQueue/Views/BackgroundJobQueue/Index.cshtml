@@ -100,7 +100,7 @@
             </div>
         </div>
 
-        <div id="jobs-list-container" class="row">
+        <div id="jobs-list-container" class="col-12">
             @await Html.PartialAsync("_JobListPartial", Model)
         </div>
     </div>
@@ -144,18 +144,18 @@
         }
 
         function applyCancellingState(jobId) {
-            const $card = $(`#job-card-${jobId}`);
-            if ($card.length === 0) return;
+            const $row = $(`#job-card-${jobId}`);
+            if ($row.length === 0) return;
 
-            $card.find('> .card > .row > div:first-child').html(
-                '<i class="fa-solid fa-spinner fa-spin fa-lg p-3 text-warning opacity-75"></i>'
+            $row.find('.job-status-icon').html(
+                '<i class="fa-solid fa-spinner fa-spin fa-lg text-warning opacity-75"></i>'
             );
 
-            $card.find('> .card > .row > div:nth-child(3) .card-body').html(
-                '<h5 class="m-0"><span class="badge text-bg-warning">cancelando...</span></h5>'
+            $row.find('.job-status-badge').html(
+                '<span class="badge text-bg-warning">cancelando...</span>'
             );
 
-            $card.find('> .card > .row > div:last-child').html(
+            $row.find('.job-actions').html(
                 '<button type="button" class="btn px-4 border-0 bg-transparent text-warning shadow-none" disabled title="cancelando...">' +
                     '<i class="fa-solid fa-spinner fa-spin fa-lg"></i>' +
                 '</button>'
@@ -215,7 +215,7 @@
             setInterval(updateRunningDurations, 1000);
             setInterval(refreshJobsList, 3000);
 
-            $('#username, #status').change(function () {
+            $('#username, #status').change(async function () {
                 const username = $('#username').val() || '';
                 const status = $('#status').val() || '';
 
@@ -225,7 +225,12 @@
                 if (status) url.searchParams.set('status', status); else url.searchParams.delete('status');
 
                 window.history.pushState({}, '', url);
-                refreshJobsList(1);
+
+                $('.loading-global').show();
+
+                await refreshJobsList(1);
+
+                $('.loading-global').hide();
             });
 
             $('#btn-manual-refresh').click(function () {

@@ -25,7 +25,7 @@ public static class EWebhookTriggerEventExtensions
             EWebhookTriggerEvent.MOVIE_PUBLISHED => "Filme Publicado",
             EWebhookTriggerEvent.SERIES_PUBLISHED => "Série Publicada",
             EWebhookTriggerEvent.CHANNEL_PUBLISHED => "Canal Publicado",
-            EWebhookTriggerEvent.CONTENT_SCHEDULE_DUE => "Vencimento de Agendamento de Conteúdo",
+            EWebhookTriggerEvent.CONTENT_SCHEDULE_DUE => "Agendamento de Conteúdo",
             _ => "Unknown Event"
         };
     }
