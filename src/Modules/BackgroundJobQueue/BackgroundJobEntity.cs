@@ -52,7 +52,7 @@ public class BackgroundJobEntity : BaseEntity
         return new BackgroundJobEntity
         {
             Type = EBackgroundJobType.IMPORT_EPISODES_FROM_SERIES_IMDB,
-            JobName = $"Importação de episódios da série {seriesTitle} via IMDB",
+            JobName = $"Importação de episódios da série {seriesTitle} via TMDB",
             Status = EBackgroundJobStatus.PENDING,
             RequestedByUserId = userId,
             SeriesIdImportEpisodes = seriesId

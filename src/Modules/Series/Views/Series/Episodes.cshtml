@@ -54,7 +54,7 @@
             {
                 <div class="d-flex justify-content-center align-items-center gap-3">
                     <button id="btn-import-episodes" class="btn btn-success d-none d-md-block shadow-none">
-                        <i class="fa-solid fa-cloud-arrow-down me-1"></i> <span>Importar episódios via IMDB</span>
+                        <i class="fa-solid fa-cloud-arrow-down me-1"></i> <span>Importar episódios via TMDB</span>
                     </button>
 
                     <button id="btn-register" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#episodeFormModal-@episodeEmpty.Id">
@@ -304,6 +304,51 @@
             $(e.target).val(convertHHmmToSeconds(e.target.value)))
 
         $('.disabled').change(e => e.target.value = e.target.checked);
+
+        $('.btn-fill-from-tmdb').click(async function (e) {
+            e.preventDefault();
+
+            const $button = $(this);
+            const $icon = $button.find('i');
+            const originalIconClass = $icon.attr('class');
+            const $form = $button.closest('form');
+            const serieId = $form.find('input[name="serieId"]').val();
+            const season = $form.find('select[name="season"]').val();
+            const number = $form.find('input[name="number"]').val();
+
+            if (!season || !number) {
+                alert('Informe a temporada e o número do episódio antes de preencher com o TMDB.');
+                return;
+            }
+
+            try {
+                $button.prop('disabled', true);
+                $icon.attr('class', 'fa-solid fa-spinner fa-spin');
+
+                const params = new URLSearchParams({ serieId, season, number });
+                const response = await fetch(`/Series/GetEpisodeFromTmdb?${params}`);
+
+                if (!response.ok) {
+                    const errorMessage = await response.text();
+                    alert(errorMessage || 'Não foi possível buscar os dados do episódio no TMDB.');
+                    return;
+                }
+
+                const episode = await response.json();
+
+                if (episode.title) $form.find('input[name="title"]').val(episode.title);
+                if (episode.bannerUrl) $form.find('input[name="bannerUrl"]').val(episode.bannerUrl).trigger('input');
+                if (episode.videoDuration > 0) $form.find('input[name="videoDuration"]').val(episode.videoDuration);
+            }
+            catch (error) {
+                console.error(error);
+                alert('Não foi possível buscar os dados do episódio no TMDB.');
+            }
+            finally {
+                $icon.attr('class', originalIconClass);
+                $button.prop('disabled', false);
+            }
+        });
 
         function remove(id) {
             if (!confirm('Deseja realmente excluir o episódio?')) return;

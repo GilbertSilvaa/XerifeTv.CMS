@@ -168,9 +168,18 @@
                     }
                 </div>
 
-                <button type="submit" class="btn btn-primary">
-                    @(string.IsNullOrEmpty(Model?.Episode?.Id) ? "Cadastrar" : "Editar")
-                </button>
+                <div class="d-flex gap-2">
+                    @if (!string.IsNullOrEmpty(Model?.Episode?.Id))
+                    {
+                        <button type="button" class="btn btn-outline-success btn-fill-from-tmdb">
+                            <i class="fa-solid fa-cloud-arrow-down"></i> Preencher com TMDB
+                        </button>
+                    }
+
+                    <button type="submit" class="btn btn-primary">
+                        @(string.IsNullOrEmpty(Model?.Episode?.Id) ? "Cadastrar" : "Editar")
+                    </button>
+                </div>
             </div>
         </form>
     </div>
