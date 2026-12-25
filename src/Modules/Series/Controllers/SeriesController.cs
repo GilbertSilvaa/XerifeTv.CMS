@@ -282,6 +282,39 @@ public class SeriesController(
     }
 
     [Authorize(Roles = "admin, common")]
+    [HttpGet]
+    public async Task<IActionResult> GetEpisodeFromTmdb(string? serieId, int season, int number)
+    {
+        if (string.IsNullOrWhiteSpace(serieId) || season <= 0 || number <= 0)
+            return BadRequest("Informe uma série, temporada e episódio válidos.");
+
+        var seriesResponse = await service.GetAsync(serieId);
+        if (seriesResponse.IsFailure || seriesResponse.Data is null)
+            return NotFound("Série não encontrada.");
+
+        var imdbId = seriesResponse.Data.ImdbId;
+        if (string.IsNullOrWhiteSpace(imdbId))
+            return BadRequest("A série não possui IMDb ID cadastrado.");
+
+        var episodesResponse = await tmdbService.GetSeriesEpisodesBySeasonAsync(imdbId, season);
+        if (episodesResponse.IsFailure)
+            return BadRequest(episodesResponse.Error.Description ?? "Não foi possível consultar o TMDB.");
+
+        var episode = episodesResponse.Data?.Episodes
+            .FirstOrDefault(e => e.EpisodeNumber == number);
+
+        if (episode is null)
+            return NotFound($"Episódio {season}x{number} não encontrado no TMDB.");
+
+        return Ok(new
+        {
+            title = episode.Name,
+            bannerUrl = episode.BannerUrl,
+            videoDuration = episode.DurationInSeconds
+        });
+    }
+
+    [Authorize(Roles = "admin, common")]
     [HttpPost]
     public async Task<IActionResult> ImportCredits([FromBody] ImportWorkCreditsRequestDto dto)
     {
