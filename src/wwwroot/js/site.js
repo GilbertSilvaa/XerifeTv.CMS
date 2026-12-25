@@ -64,6 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (confirm($(this).data('confirm'))) {
             $(this).off('submit').trigger('submit');
+            $(this).trigger('submit:confirmed');
             return;
         }
 
